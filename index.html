@@ -73,6 +73,7 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
 .opt{border:2px solid #ead7cb;background:#fff;border-radius:16px;padding:12px 8px 10px;cursor:pointer;font:600 13px/1.25 "Montserrat Alternates",sans-serif;color:var(--ink);
   min-height:120px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .2s,transform .2s}
 .opt svg{width:58px;height:58px}
+.opt:last-child:nth-child(odd){grid-column:1/-1}
 .opt:hover{border-color:#d59aa3;transform:translateY(-2px)}
 .opt.sel{border-color:var(--btn);box-shadow:0 0 0 3px rgba(168,18,42,.15)}
 .opt:focus-visible{outline:3px solid var(--gold)}
@@ -88,6 +89,9 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
 .lbl{font-size:14px;margin:16px 0 6px}
 .live{display:inline-block;margin-top:12px;color:var(--btn);font-size:13px;font-weight:700}
 .panel textarea{width:100%;min-height:120px;border-radius:12px;border:2px solid #ead7cb;padding:10px 12px;font:500 14px/1.5 "Montserrat Alternates",sans-serif;color:var(--ink);background:#fff;resize:vertical}
+#wish{width:100%;min-height:84px;border-radius:14px;border:2px solid #ead7cb;padding:10px 12px;font:500 15px/1.4 "Montserrat Alternates",sans-serif;color:var(--ink);background:#fff;resize:vertical}
+#wish:focus-visible{outline:3px solid var(--gold)}
+.chip.ex.sel::before{content:"✓ "}
 /* финал */
 .frame{width:150px;height:150px;margin:4px auto 0;border-radius:24px;background:#fff;border:6px solid var(--btn);display:grid;place-items:center;transform:rotate(-6deg);
   box-shadow:0 10px 0 #6e0717}
@@ -156,6 +160,9 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
     <symbol id="i-cam" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="8" fill="#a8122a"/><rect x="20" y="11" width="16" height="10" rx="3" fill="#a8122a"/><circle cx="32" cy="36" r="12" fill="#fff8ef"/><circle cx="32" cy="36" r="7" fill="#3a0d14"/><circle cx="29.5" cy="33.5" r="2" fill="#fff"/><circle cx="49" cy="25" r="3" fill="#f2b544"/><path d="M10 50 l6-8 5 5 6-7 7 10z" fill="#2e8b57" opacity="0"/></symbol>
     <symbol id="i-skate" viewBox="0 0 64 64"><path d="M16 8 h16 v22 c0 4 4 6 10 7 c8 1 12 4 12 10 v3 H14 c-2 0-3-1-3-3 V13 c0-3 2-5 5-5z" fill="#fff8ef" stroke="#a8122a" stroke-width="3"/><path d="M18 16 h10 M18 22 h10" stroke="#a8122a" stroke-width="2.5" stroke-linecap="round"/><path d="M10 56 h46 c3 0 5-2 5-5" stroke="#8aa3b3" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M20 50 v6 M46 50 v6" stroke="#8aa3b3" stroke-width="3"/></symbol>
     <symbol id="i-mug" viewBox="0 0 64 64"><path d="M22 16 q-4-5 0-9 M32 16 q-4-5 0-9" stroke="#c9a5a8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 20 h36 v24 c0 8-6 13-13 13 h-10 c-7 0-13-5-13-13z" fill="#a8122a"/><path d="M46 26 h4 c5 0 8 4 8 8 s-3 8-8 8 h-4" stroke="#a8122a" stroke-width="5" fill="none"/><rect x="10" y="20" width="36" height="6" fill="#7a0a1d"/><circle cx="40" cy="20" r="9" fill="#f59c2a"/><circle cx="40" cy="20" r="6" fill="#ffd27a"/><path d="M40 14 v12 M34 20 h12 M36 16 l8 8 M44 16 l-8 8" stroke="#f59c2a" stroke-width="1.2"/><path d="M14 32 q2 3 0 6" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/></symbol>
+    <symbol id="i-dine" viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="#fff8ef" stroke="#a8122a" stroke-width="3"/><circle cx="32" cy="34" r="12" fill="none" stroke="#e9c9cd" stroke-width="2"/><path d="M8 14 v14 M5 14 v8 q0 4 3 4 q3 0 3-4 v-8 M8 28 v26" stroke="#a8122a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M56 14 q-6 4 -6 14 h6 v26" stroke="#a8122a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M32 40 c-6-4-7-7-7-9 0-2 2-3.5 3.5-3.5 1.6 0 2.8 1 3.5 2.2 .7-1.2 1.9-2.2 3.5-2.2 1.5 0 3.5 1.5 3.5 3.5 0 2-1 5-7 9z" fill="#e2264d"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 64 64"><path d="M14 58 V30" stroke="#3a0d14" stroke-width="3"/><path d="M8 30 h12 l-2-6 h-8z" fill="#3a0d14"/><circle cx="14" cy="20" r="5" fill="#f2b544"/><path d="M14 20 m-9 0 a9 9 0 0 0 18 0" fill="#f2b544" opacity=".25"/><path d="M40 12 l10 16 h-5 l8 12 h-6 l8 12 H33 l8-12 h-6 l8-12 h-5z" fill="#2e8b57"/><rect x="41" y="52" width="4" height="6" fill="#7a4a26"/><circle cx="38" cy="30" r="1.6" fill="#e2264d"/><circle cx="46" cy="38" r="1.6" fill="#f2b544"/><circle cx="40" cy="46" r="1.6" fill="#e2264d"/><path d="M4 58 h56" stroke="#c9a5a8" stroke-width="2"/></symbol>
+    <symbol id="i-mnt" viewBox="0 0 64 64"><path d="M2 54 L22 20 L34 38 L42 28 L62 54z" fill="#a8122a"/><path d="M22 20 L29 32 L25 30 L22 34 L18 29 L15 32z" fill="#fff"/><path d="M42 28 L49 38 L45 37 L42 40 L39 36z" fill="#fff"/><circle cx="50" cy="12" r="5" fill="#f2b544"/><path d="M2 54 h60 v4 H2z" fill="#e9d4cf"/></symbol>
     <symbol id="i-pop" viewBox="0 0 64 64"><g fill="#fff3d6" stroke="#e9c97a" stroke-width="1.5"><circle cx="20" cy="18" r="7"/><circle cx="31" cy="12" r="8"/><circle cx="43" cy="17" r="7"/><circle cx="26" cy="22" r="6"/><circle cx="38" cy="22" r="6"/></g><path d="M12 22 h40 l-5 36 H17z" fill="#fff8ef"/><path d="M12 22 h8 l2 36 h-5z M28 22 h8 l-1 36 h-6z M44 22 h8 l-5 36 h-5z" fill="#a8122a"/></symbol>
   </defs>
 </svg>
@@ -244,6 +251,19 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
   </div>
 </section>
 
+<!-- 4c. Детали -->
+<section class="step" id="s4c">
+  <div class="card">
+    <svg class="art" id="detIcon" viewBox="0 0 64 64" style="width:90px"></svg>
+    <h2 id="detT" style="margin-top:8px"></h2>
+    <div id="detQ"></div>
+    <p class="lbl">Пожелание мне</p>
+    <textarea id="wish" maxlength="300" placeholder="Что надеть, что взять, о чём мечтаешь…"></textarea>
+    <div class="chips" id="extras" style="margin-top:12px"></div>
+    <button class="btn red" id="detGo">Готово ❤</button>
+  </div>
+</section>
+
 <!-- 5. Финал -->
 <section class="step" id="s5">
   <div class="card">
@@ -299,8 +319,27 @@ const CFG = {
     { id: "i-cam",   name: "Фоткаться в инста-парке" },
     { id: "i-skate", name: "Каток" },
     { id: "i-mug",   name: "Ярмарка и глинтвейн" },
-    { id: "i-pop",   name: "Кино" }
+    { id: "i-pop",   name: "Кино" },
+    { id: "i-dine",  name: "Ужин в ресторане" },
+    { id: "i-walk",  name: "Прогулка по вечернему городу" },
+    { id: "i-mnt",   name: "Поездка в горы" }
   ],
+  // вопросы внутри каждого занятия (шаг «детали»)
+  details: {
+    "i-cam":   [["Какие фото хочешь?", ["С гирляндами", "В пледе с какао", "С воздушными шарами", "Как получится"]]],
+    "i-skate": [["На каком катке?", ["Городской каток (Виноградная)", "Бишкек Арена", "Каток «Локомотив»", "Выбери сам"]],
+                ["Как катаешься?", ["Уверенно", "Немного умею", "Научи меня 🙈"]]],
+    "i-mug":   [["Что пьём?", ["Глинтвейн", "Горячий шоколад", "Облепиховый чай"]],
+                ["Что едим?", ["Сладкое", "Шашлык", "Всё подряд"]]],
+    "i-pop":   [["Что берём в зал?", ["Сладкий попкорн", "Солёный попкорн", "Начос", "Ничего"]]],
+    "i-dine":  [["Где ужинаем?", ["«Музей» — арт-ресторан", "«Ала-Арча» — в горах", "Times — крыша с видом", "Выбери сам"]],
+                ["Чего хочется?", ["Мясо / стейк", "Паста", "Суши", "Национальная кухня"]]],
+    "i-walk":  [["Куда идём?", ["Площадь Ала-Тоо и ёлка", "Дубовый парк", "Бульвар Эркиндик", "Куда глаза глядят"]],
+                ["Что возьмём?", ["Кофе с собой", "Чай в термосе", "Просто гуляем"]]],
+    "i-mnt":   [["Куда едем?", ["Ала-Арча", "ЗИЛ", "Чункурчак"]],
+                ["Что делаем?", ["Катаемся на санках", "Лыжи / сноуборд", "Гуляем и пьём чай"]]]
+  },
+  extras: ["Забери меня из дома", "Хочу цветы 🌷", "Сделаем фото на память"],
   // фильмы в прокате Бишкека (на конец ноября 2026); меняется и из админки
   // формат: Название — жанр — с ДД.ММ.ГГГГ по ДД.ММ.ГГГГ  («по» можно не писать)
   films: [
@@ -333,7 +372,7 @@ function applyDate(date, time){
 }
 $('fDate').addEventListener('input', () => { if ($('fDate').value) applyDate($('fDate').value, CFG.time); });
 $('fTime').addEventListener('input', () => { if ($('fTime').value) CFG.time = $('fTime').value; });
-const STEPS = ['s0','s1','s2','s3','s4','s4b','s5'];
+const STEPS = ['s0','s1','s2','s3','s4','s4b','s4c','s5'];
 
 function show(id){
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === id));
@@ -432,8 +471,40 @@ $('opts').addEventListener('click', e => {
   const a = CFG.activities[+b.dataset.i];
   save({ step: 'date', activity: a.name, activityId: a.id, film: '', cinema: '' });
   if (a.id === 'i-pop'){ renderFilms(); setTimeout(() => show('s4b'), 350); return; }
-  finish(a, '');
+  openDetails(a, '');
 });
+/* --- 4c. детали занятия --- */
+const det = { a: null, extra: '', ans: {}, extras: [] };
+function openDetails(a, extra){
+  det.a = a; det.extra = extra; det.ans = {}; det.extras = []; $('wish').value = '';
+  $('detIcon').innerHTML = '<use href="#' + a.id + '"/>';
+  $('detT').textContent = a.name;
+  const box = $('detQ'); box.innerHTML = '';
+  (CFG.details[a.id] || []).forEach(([q, opts]) => {
+    const l = document.createElement('p'); l.className = 'lbl'; l.textContent = q; box.appendChild(l);
+    const row = document.createElement('div'); row.className = 'chips'; box.appendChild(row);
+    opts.forEach(o => {
+      const b = document.createElement('button'); b.className = 'chip'; b.textContent = o;
+      b.onclick = () => { det.ans[q] = o; [...row.children].forEach(c => c.classList.toggle('sel', c === b)); save({ details: { ...det.ans } }); };
+      row.appendChild(b);
+    });
+  });
+  const ex = $('extras'); ex.innerHTML = '';
+  CFG.extras.forEach(o => {
+    const b = document.createElement('button'); b.className = 'chip ex'; b.textContent = o;
+    b.onclick = () => { const i = det.extras.indexOf(o); if (i < 0) det.extras.push(o); else det.extras.splice(i, 1); b.classList.toggle('sel', i < 0); };
+    ex.appendChild(b);
+  });
+  setTimeout(() => show('s4c'), 350);
+}
+$('detGo').onclick = () => {
+  const lines = Object.entries(det.ans).map(([q, v]) => v);
+  const wish = $('wish').value.trim().slice(0, 300);
+  rec.details = { ...det.ans }; rec.wish = wish; rec.extras = det.extras.slice();
+  const extra = [det.extra, lines.length ? lines.join(' · ') : '', det.extras.length ? det.extras.join(', ') : ''].filter(Boolean).join('\n');
+  finish(det.a, extra);
+};
+
 function finish(a, extra){
   $('finIcon').innerHTML = `<use href="#${a.id}"/>`;
   $('finT').textContent = CFG.finalTitle;
@@ -487,7 +558,7 @@ renderFilms();
 $('filmGo').onclick = () => {
   if (!pick.film){ $('filmNote').textContent = 'Выбери фильм 🙂'; return; }
   const a = CFG.activities.find(x => x.id === 'i-pop');
-  finish(a, (pick.film === TOGETHER ? 'Фильм выберем вместе' : 'Фильм: ' + pick.film + ', сеанс около ' + CFG.time) + (pick.cinema ? '\nКинотеатр: ' + pick.cinema : ''));
+  openDetails(a, (pick.film === TOGETHER ? 'Фильм выберем вместе' : 'Фильм: ' + pick.film + ', сеанс около ' + CFG.time) + (pick.cinema ? '\nКинотеатр: ' + pick.cinema : ''));
 };
 
 /* --- заново --- */
@@ -568,11 +639,14 @@ function startAdmin(){
         : 'Занятие ещё не выбрала';
       const det = [];
       if (isFilm && v.cinema) det.push('Кинотеатр: ' + v.cinema);
+      if (v.details && typeof v.details === 'object') for (const [q, a] of Object.entries(v.details)) det.push(String(q).replace(/\?$/, '') + ': ' + a);
+      if (Array.isArray(v.extras) && v.extras.length) det.push('✓ ' + v.extras.join(', '));
       if (v.date && ORDER.indexOf(v.step) >= 2) det.push('Когда: ' + (([y,m,dd]) => dd + '.' + m + '.' + y)(String(v.date).split('-')) + ' в ' + v.time);
       if (v.step !== 'done' && v.activity) det.push('⏳ ещё не нажала «Готово»');
       sum.querySelector('.det').textContent = det.join(' · ');
       el.insertBefore(sum, el.querySelector('.info'));
       const lines = [];
+      if (v.wish) lines.push('💌 Пожелание: ' + v.wish);
       if (typeof v.noTries === 'number') lines.push('Пыталась нажать «Нет»: ' + v.noTries + ' раз');
       if (v.at) lines.push('Последнее действие: ' + fmt(v.at));
       const info = el.querySelector('.info'); info.style.marginTop = '6px';
