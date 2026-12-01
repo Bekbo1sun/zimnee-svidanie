@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зимнее свидание</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: милый, зимний, игривый — как новогодняя открытка
+   IDEA: праздничная открытка с волнистым краем на красной полосатой обёртке подарка
+   PICTURE: пряничная парочка, торт, календарь, иконки занятий — свои SVG-рисунки
+   COLOUR and TYPE: красная полоска, молочно-белая карточка, бордо и золото; Montserrat Alternates
+   LAYOUT: шкала прогресса с сердцем сверху, по центру одна карточка, шаги сменяются */
+:root{color-scheme:light;--r1:#d5122f;--r2:#c00b27;--card:#fff8ef;--ink:#3a0d14;--soft:#8b5a5f;
+  --btn:#a8122a;--btn2:#f3e2b3;--gold:#f2b544}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:600 16px/1.45 "Montserrat Alternates",system-ui,sans-serif;color:var(--ink);overflow:hidden;
+  background:repeating-linear-gradient(90deg,var(--r1) 0 46px,var(--r2) 46px 92px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 45%,transparent 40%,rgba(80,0,10,.35))}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+/* шкала прогресса */
+.bar{position:fixed;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(70vw,300px);height:10px;
+  border-radius:9px;background:rgba(0,0,0,.18);z-index:3}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:linear-gradient(90deg,#f6c25b,#ffd98a);transition:width .6s ease}
+.bar svg{position:absolute;top:50%;width:30px;height:28px;transform:translate(-50%,-50%);left:0;transition:left .6s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+/* сани */
+.sleigh{position:fixed;top:12vh;left:-160px;width:150px;z-index:2;pointer-events:none;animation:fly 16s linear infinite 2s}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(calc(50vw + 80px),-20px)}100%{transform:translate(calc(100vw + 320px),10px)}}
+/* шаги */
+.step{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:60px 18px 24px;z-index:4;
+  opacity:0;pointer-events:none;transform:translateY(16px) scale(.97);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;pointer-events:auto;transform:none}
+/* волнистая карточка */
+.card{position:relative;margin:auto 0;flex:none;width:min(100%,400px);background:var(--card);border-radius:30px;padding:30px 26px 30px;text-align:center;
+  filter:drop-shadow(0 18px 28px rgba(70,0,10,.35))}
+.card::before{content:"";position:absolute;inset:-14px;z-index:-1;border-radius:40px;
+  background:radial-gradient(circle,var(--card) 28px,transparent 29px) center/54px 54px round}
+h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:balance}
+.sub{color:var(--soft);font-weight:500;font-size:14px;margin:0 0 18px}
+.art{width:min(64%,210px);height:auto;display:block;margin:0 auto}
+.btn{font:700 16px "Montserrat Alternates",sans-serif;min-height:48px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;position:relative;
+  transition:transform .15s,font-size .25s,padding .25s,min-height .25s}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.red{background:var(--btn);color:#fff;box-shadow:0 6px 0 #6e0717}
+.red::before{content:"";position:absolute;left:8%;right:8%;top:-5px;height:12px;border-radius:12px;
+  background:radial-gradient(circle at 10% 100%,#fff 5px,transparent 6px) 0 0/16px 12px repeat-x,#fff;-webkit-mask:linear-gradient(#000,#000)}
+.cream{background:var(--btn2);color:var(--ink);box-shadow:0 6px 0 #cdb57c}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center;min-height:60px}
+.no.fly{position:fixed;z-index:9;transition:left .22s,top .22s}
+/* пин-код (без карточки, как в ролике) */
+.pin{margin:auto 0;width:min(100%,330px);text-align:center;color:#fff}
+.pin h2{color:#fff;margin-top:0}.pin .sub{color:#ffd0d6}
+.dots{display:flex;gap:16px;justify-content:center;margin:6px 0 26px}
+.dots span{width:34px;height:44px;border-bottom:3px solid #fff;font-size:28px;line-height:44px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.keys button{min-height:54px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:700 20px "Montserrat Alternates",sans-serif;
+  box-shadow:0 4px 0 #e6cfc0;cursor:pointer}
+.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #e6cfc0}
+.keys button:focus-visible{outline:3px solid var(--gold)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+/* поля даты */
+.field{text-align:left;margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--soft);margin:0 0 4px 4px}
+.field input{width:100%;font:600 16px "Montserrat Alternates",sans-serif;color:var(--ink);}
+.field input:focus-visible{outline:3px solid var(--gold)}
+.field input,.field div{min-height:46px;border-radius:12px;border:2px solid #ead7cb;background:#fff;padding:10px 14px;font-size:16px}
+/* выбор занятия */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{border:2px solid #ead7cb;background:#fff;border-radius:16px;padding:12px 8px 10px;cursor:pointer;font:600 13px/1.25 "Montserrat Alternates",sans-serif;color:var(--ink);
+  min-height:120px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .2s,transform .2s}
+.opt svg{width:58px;height:58px}
+.opt:hover{border-color:#d59aa3;transform:translateY(-2px)}
+.opt.sel{border-color:var(--btn);box-shadow:0 0 0 3px rgba(168,18,42,.15)}
+.opt:focus-visible{outline:3px solid var(--gold)}
+/* кино */
+.films{display:grid;gap:8px;text-align:left;max-height:30vh;overflow:auto;padding:2px}
+.film{display:flex;justify-content:space-between;gap:10px;align-items:center;border:2px solid #ead7cb;background:#fff;border-radius:14px;padding:10px 14px;min-height:48px;
+  cursor:pointer;font:700 14px/1.25 "Montserrat Alternates",sans-serif;color:var(--ink);text-align:left}
+.film small{font-weight:500;color:var(--soft);font-size:12px;white-space:nowrap}
+.film.sel,.chip.sel{border-color:var(--btn);background:#fff0f2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 14px}
+.chip{border:2px solid #ead7cb;background:#fff;border-radius:999px;padding:6px 10px;min-height:40px;cursor:pointer;font:600 12px "Montserrat Alternates",sans-serif;color:var(--ink)}
+.film:focus-visible,.chip:focus-visible{outline:3px solid var(--gold)}
+.lbl{font-size:14px;margin:16px 0 6px}
+.live{display:inline-block;margin-top:12px;color:var(--btn);font-size:13px;font-weight:700}
+.panel textarea{width:100%;min-height:120px;border-radius:12px;border:2px solid #ead7cb;padding:10px 12px;font:500 14px/1.5 "Montserrat Alternates",sans-serif;color:var(--ink);background:#fff;resize:vertical}
+/* финал */
+.frame{width:150px;height:150px;margin:4px auto 0;border-radius:24px;background:#fff;border:6px solid var(--btn);display:grid;place-items:center;transform:rotate(-6deg);
+  box-shadow:0 10px 0 #6e0717}
+.frame svg{width:100px;height:100px;transform:rotate(6deg)}
+.again{background:none;border:0;color:var(--soft);font:600 14px "Montserrat Alternates",sans-serif;margin-top:16px;min-height:44px;cursor:pointer;text-decoration:underline}
+/* админка */
+.adm{position:fixed;inset:0;z-index:30;background:rgba(40,0,8,.55);display:none;place-items:center;padding:16px}
+.adm.on{display:grid}
+.panel{width:min(100%,460px);max-height:88vh;overflow:auto;background:var(--card);border-radius:22px;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.panel h3{margin:0 0 4px;font-size:20px}.panel h4{margin:22px 0 8px;font-size:15px}
+.panel .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{border:0;background:#f1e2d8;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panel input{width:100%;min-height:46px;border-radius:12px;border:2px solid #ead7cb;padding:8px 12px;font:600 16px "Montserrat Alternates",sans-serif;color:var(--ink);background:#fff}
+.panel input:focus-visible{outline:3px solid var(--gold)}
+.note{font-size:13px;color:var(--soft);font-weight:500;margin:8px 0 0}
+.ans{border:2px solid #ead7cb;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:14px;font-weight:500}
+.ans b{font-weight:700}.ans .who{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ans .del{border:0;background:none;color:var(--soft);font:600 12px "Montserrat Alternates",sans-serif;cursor:pointer;text-decoration:underline;min-height:28px}
+.sum{display:flex;gap:12px;align-items:center;background:#fff0f2;border-radius:12px;padding:10px 12px;margin:8px 0}
+.sum svg{width:46px;height:46px;flex:none}.sum .big{font-size:16px;font-weight:700;line-height:1.3}.sum .det{font-size:13px;color:var(--soft);margin-top:2px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f3e2b3;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.tag.ok{background:#a8122a;color:#fff}
+@media(max-width:380px){.card{padding:24px 18px}.opt{min-height:108px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="bar" aria-hidden="true"><i id="fill"></i>
+  <svg id="bh" viewBox="0 0 100 90"><path d="M50 86C10 58 0 38 0 24 0 10 11 0 25 0c11 0 20 7 25 16C55 7 64 0 75 0c14 0 25 10 25 24 0 14-10 34-50 62z" fill="#ffc94d" stroke="#fff3c9" stroke-width="5"/></svg>
+</div>
+
+<!-- сани с оленем -->
+<svg class="sleigh" viewBox="0 0 150 60" aria-hidden="true">
+  <g stroke="#7a4a26" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M28 34 L28 48 M40 34 L42 48 M18 18 L12 6 M12 6 L8 10 M14 10 L20 4 M22 18 L24 6 M24 6 L20 2 M24 9 L30 4"/></g>
+  <ellipse cx="34" cy="32" rx="14" ry="8" fill="#a06232"/><circle cx="20" cy="22" r="6" fill="#a06232"/><circle cx="15" cy="23" r="2.2" fill="#e2264d"/>
+  <path d="M46 30 L72 34" stroke="#f2b544" stroke-width="1.5"/>
+  <path d="M70 26 h46 c6 0 8 6 6 14 l-2 6 h-44 z" fill="#c8102e" stroke="#fff" stroke-width="2"/>
+  <path d="M66 50 h62 c6 0 8-4 8-8" stroke="#f2b544" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <rect x="92" y="14" width="14" height="13" rx="2" fill="#2e8b57"/><rect x="98" y="14" width="2" height="13" fill="#f2b544"/>
+</svg>
+
+<!-- общие рисунки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ginger" viewBox="0 0 100 132">
+      <g fill="#d48644">
+        <circle cx="50" cy="30" r="24"/>
+        <ellipse cx="50" cy="82" rx="25" ry="28"/>
+        <ellipse cx="23" cy="72" rx="15" ry="9" transform="rotate(-28 23 72)"/>
+        <ellipse cx="77" cy="72" rx="15" ry="9" transform="rotate(28 77 72)"/>
+        <ellipse cx="37" cy="114" rx="11" ry="15"/>
+        <ellipse cx="63" cy="114" rx="11" ry="15"/>
+      </g>
+      <g stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round">
+        <path d="M14 70 q3 5 0 9 M86 70 q-3 5 0 9 M30 120 q7 3 14 0 M56 120 q7 3 14 0"/>
+      </g>
+      <circle cx="41" cy="28" r="3.6" fill="#3a1a0e"/><circle cx="59" cy="28" r="3.6" fill="#3a1a0e"/>
+      <circle cx="42.2" cy="26.8" r="1.2" fill="#fff"/><circle cx="60.2" cy="26.8" r="1.2" fill="#fff"/>
+      <circle cx="35" cy="37" r="4" fill="#f08a8a" opacity=".7"/><circle cx="65" cy="37" r="4" fill="#f08a8a" opacity=".7"/>
+      <path d="M44 38 q6 6 12 0" stroke="#3a1a0e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="50" cy="78" r="3.6" fill="#fff"/><circle cx="50" cy="91" r="3.6" fill="#fff"/>
+    </symbol>
+    <symbol id="i-cam" viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="8" fill="#a8122a"/><rect x="20" y="11" width="16" height="10" rx="3" fill="#a8122a"/><circle cx="32" cy="36" r="12" fill="#fff8ef"/><circle cx="32" cy="36" r="7" fill="#3a0d14"/><circle cx="29.5" cy="33.5" r="2" fill="#fff"/><circle cx="49" cy="25" r="3" fill="#f2b544"/><path d="M10 50 l6-8 5 5 6-7 7 10z" fill="#2e8b57" opacity="0"/></symbol>
+    <symbol id="i-skate" viewBox="0 0 64 64"><path d="M16 8 h16 v22 c0 4 4 6 10 7 c8 1 12 4 12 10 v3 H14 c-2 0-3-1-3-3 V13 c0-3 2-5 5-5z" fill="#fff8ef" stroke="#a8122a" stroke-width="3"/><path d="M18 16 h10 M18 22 h10" stroke="#a8122a" stroke-width="2.5" stroke-linecap="round"/><path d="M10 56 h46 c3 0 5-2 5-5" stroke="#8aa3b3" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M20 50 v6 M46 50 v6" stroke="#8aa3b3" stroke-width="3"/></symbol>
+    <symbol id="i-mug" viewBox="0 0 64 64"><path d="M22 16 q-4-5 0-9 M32 16 q-4-5 0-9" stroke="#c9a5a8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 20 h36 v24 c0 8-6 13-13 13 h-10 c-7 0-13-5-13-13z" fill="#a8122a"/><path d="M46 26 h4 c5 0 8 4 8 8 s-3 8-8 8 h-4" stroke="#a8122a" stroke-width="5" fill="none"/><rect x="10" y="20" width="36" height="6" fill="#7a0a1d"/><circle cx="40" cy="20" r="9" fill="#f59c2a"/><circle cx="40" cy="20" r="6" fill="#ffd27a"/><path d="M40 14 v12 M34 20 h12 M36 16 l8 8 M44 16 l-8 8" stroke="#f59c2a" stroke-width="1.2"/><path d="M14 32 q2 3 0 6" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/></symbol>
+    <symbol id="i-pop" viewBox="0 0 64 64"><g fill="#fff3d6" stroke="#e9c97a" stroke-width="1.5"><circle cx="20" cy="18" r="7"/><circle cx="31" cy="12" r="8"/><circle cx="43" cy="17" r="7"/><circle cx="26" cy="22" r="6"/><circle cx="38" cy="22" r="6"/></g><path d="M12 22 h40 l-5 36 H17z" fill="#fff8ef"/><path d="M12 22 h8 l2 36 h-5z M28 22 h8 l-1 36 h-6z M44 22 h8 l-5 36 h-5z" fill="#a8122a"/></symbol>
+  </defs>
+</svg>
+
+<!-- 0. Пин-код -->
+<section class="step on" id="s0">
+  <div class="pin" id="pinBox">
+    <h2 id="pinQ"></h2>
+    <p class="sub" id="pinHint"></p>
+    <div class="dots" id="dots"></div>
+    <div class="keys" id="keys"></div>
+  </div>
+</section>
+
+<!-- 1. Вопрос -->
+<section class="step" id="s1">
+  <div class="card">
+    <svg class="art" viewBox="0 0 210 140" role="img" aria-label="Пряничная парочка">
+      <use href="#ginger" x="0" y="4" width="105" height="136"/>
+      <use href="#ginger" x="100" y="4" width="105" height="136"/>
+      <path d="M40 60 l10 6 l-10 6z M60 60 l-10 6 l10 6z" fill="#c8102e"/><circle cx="50" cy="66" r="3" fill="#8f0a20"/>
+      <path d="M163 14 q-12-12-14 2 q2 10 14 2z M163 14 q12-12 14 2 q-2 10-14 2z" fill="#c8102e"/><circle cx="163" cy="15" r="3.5" fill="#8f0a20"/>
+      <path d="M78 76 q22 -10 44 0" stroke="#d48644" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h2 id="q1"></h2>
+    <p class="sub" id="q1sub">&nbsp;</p>
+    <div class="row"><button class="btn red" id="yes">Да ❤</button><button class="btn cream no" id="no">Нет</button></div>
+  </div>
+</section>
+
+<!-- 2. Точно да? -->
+<section class="step" id="s2">
+  <div class="card">
+    <svg class="art" viewBox="0 0 200 130" role="img" aria-label="Кусочек торта">
+      <ellipse cx="100" cy="122" rx="80" ry="7" fill="#000" opacity=".08"/>
+      <rect x="28" y="52" width="144" height="66" rx="8" fill="#c8102e"/>
+      <rect x="28" y="72" width="144" height="10" fill="#fff8ef"/><rect x="28" y="96" width="144" height="8" fill="#fff8ef"/>
+      <path d="M24 56 q0-14 14-14 h124 q14 0 14 14 q-9 8-18 0 q-9 8-18 0 q-9 8-18 0 q-9 8-18 0 q-9 8-18 0 q-9 8-18 0 q-9 8-18 0 q-9 8-18 0 q-6 6-12 0z" fill="#fff"/>
+      <path d="M86 40 q14-40 30 0" fill="#c8102e"/><path d="M84 42 h34" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="118" cy="10" r="6" fill="#fff"/>
+      <path d="M101 6 q8-2 17 4" stroke="#c8102e" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h2>подожди, ты действительно сказала да?</h2>
+    <p class="sub" id="q2sub"></p>
+    <button class="btn red" id="yes2">Да Да дА</button>
+  </div>
+</section>
+
+<!-- 3. Дата -->
+<section class="step" id="s3">
+  <div class="card">
+    <svg class="art" viewBox="0 0 160 130" role="img" aria-label="Календарь">
+      <rect x="22" y="20" width="116" height="102" rx="14" fill="#fff" stroke="#ead7cb" stroke-width="3"/>
+      <path d="M22 34 a14 14 0 0 1 14-14 h88 a14 14 0 0 1 14 14 v12 H22z" fill="#c8102e"/>
+      <rect x="48" y="8" width="8" height="24" rx="4" fill="#7a0a1d"/><rect x="104" y="8" width="8" height="24" rx="4" fill="#7a0a1d"/>
+      <text id="calD" x="80" y="96" text-anchor="middle" font-family="Montserrat Alternates" font-weight="700" font-size="42" fill="#3a0d14"></text>
+      <text id="calM" x="80" y="114" text-anchor="middle" font-family="Montserrat Alternates" font-weight="600" font-size="13" fill="#8b5a5f"></text>
+      <path d="M126 104 c-10-7-12-12-12-16 0-4 3-6 6-6 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 2 6 6 0 4-2 9-12 16z" fill="#e2264d"/>
+    </svg>
+    <h2>выбери, когда тебе удобно</h2>
+    <div class="field"><label for="fDate">Дата</label><input type="date" id="fDate"></div>
+    <div class="field"><label for="fTime">Время</label><input type="time" id="fTime"></div>
+    <button class="btn red" id="next3" style="margin-top:8px">Что дальше ❤</button>
+  </div>
+</section>
+
+<!-- 4. Чем займёмся -->
+<section class="step" id="s4">
+  <div class="card">
+    <h2 style="margin-top:0">чем займёмся?</h2>
+    <p class="sub">Выбери, что хочется</p>
+    <div class="grid" id="opts"></div>
+  </div>
+</section>
+
+<!-- 4b. Кино -->
+<section class="step" id="s4b">
+  <div class="card">
+    <h2 style="margin-top:0">какой фильм?</h2>
+    <p class="sub" id="filmNote">Что идёт в кинотеатрах Бишкека</p>
+    <div class="films" id="films"></div>
+    <p class="lbl">В каком кинотеатре?</p><p class="sub" style="margin:-4px 0 4px;font-size:12px">Синематика и Broadway</p>
+    <div class="chips" id="cins"></div>
+    <p class="sub" id="seance" style="margin:0 0 12px;color:var(--ink)"></p>
+    <button class="btn red" id="filmGo">Готово ❤</button><br>
+    <a class="live" href="https://cinematica.kg/" target="_blank" rel="noopener">Точные сеансы на сайте Синематики ↗</a>
+  </div>
+</section>
+
+<!-- 5. Финал -->
+<section class="step" id="s5">
+  <div class="card">
+    <div class="frame"><svg id="finIcon" viewBox="0 0 64 64"><use href="#i-cam"/></svg></div>
+    <h2 id="finT" style="margin-top:22px"></h2>
+    <p class="sub" id="finS" style="margin-bottom:0"></p>
+    <button class="again" id="again">Пройти ещё раз</button>
+  </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<div class="adm" id="adm" role="dialog" aria-label="Админка">
+  <div class="panel">
+    <div class="top"><h3>Админка</h3><button class="x" id="admX" aria-label="Закрыть">×</button></div>
+    <div id="aLoginBox" style="display:none;text-align:center;padding:10px 0">
+      <p class="note" style="margin-bottom:14px">Войди со своей почты Google, чтобы увидеть ответы.</p>
+      <button class="btn red" id="aLogin" style="width:100%">Войти через Google</button>
+      <p class="note" id="aLoginMsg"></p>
+    </div>
+    <div id="aWrap" style="display:none">
+    <h4 style="margin-top:12px">Её ответы</h4>
+    <div id="aList"><p class="note">Загружаю…</p></div>
+    <h4>Фильмы для раздела «Кино»</h4>
+    <p class="note" style="margin:0 0 8px">Каждый с новой строки:<br>Название — жанр — с 26.11.2026 по 24.12.2026</p>
+    <textarea id="aFilms"></textarea>
+    <h4>Афиша точная до</h4>
+    <input type="date" id="aKnown" aria-label="Афиша точная до">
+    <p class="note" style="margin:6px 0 0">Если она выберет дату позже — увидит «афиша ещё не вышла».</p>
+    <h4>Кинотеатры</h4>
+    <textarea id="aCins" style="min-height:90px"></textarea>
+    <button class="btn red" id="aSave" style="margin-top:12px;width:100%">Сохранить список</button>
+    <p class="note" id="aMsg"></p>
+    <button class="again" id="aOut">Выйти из админки</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* ================= НАСТРОЙКИ — меняй здесь ================= */
+const CFG = {
+  pinQuestion: "когда наступает НГ?",
+  pinHint: "2 цифры",
+  pinCodes: ["01", "31"],              // какие ответы подходят
+  adminCode: "44",                     // код для входа в админку
+  question: "ты пойдёшь со мной на зимнее свидание, когда прилетишь в столицу?",
+  sureSub: "Я был готов, что скажешь «нет» ахах",
+  date: "2026-12-15",                  // ГГГГ-ММ-ДД
+  time: "19:30",
+  activities: [
+    { id: "i-cam",   name: "Фоткаться в инста-парке" },
+    { id: "i-skate", name: "Каток" },
+    { id: "i-mug",   name: "Ярмарка и глинтвейн" },
+    { id: "i-pop",   name: "Кино" }
+  ],
+  // фильмы в прокате Бишкека (на конец ноября 2026); меняется и из админки
+  // формат: Название — жанр — с ДД.ММ.ГГГГ по ДД.ММ.ГГГГ  («по» можно не писать)
+  films: [
+    "Рокки — это я — драма — с 26.11.2026 по 24.12.2026",
+    "Астрал. Иной мир — ужасы — с 26.11.2026 по 24.12.2026",
+    "Дворняшка — мультфильм — с 26.11.2026 по 31.12.2026",
+    "Сатылган үн — драма — с 26.11.2026 по 24.12.2026",
+    "Голодные игры (новая часть) — фантастика — с 19.11.2026 по 24.12.2026",
+    "Скрудж — фэнтези — с 12.11.2026 по 31.12.2026",
+    "Тайке — комедия — с 12.11.2026 по 10.12.2026",
+    "Мстители: Судный день — фантастика — с 18.12.2026"
+  ],
+  knownUntil: "2026-12-10",           // до какой даты афиша точная (дальше — «ещё не вышла»)
+  cinemas: ["Космопарк", "Дордой Плаза", "Ала-Тоо", "Бишкек Парк", "Вефа", "Asia Mall (Broadway)"],
+  finalTitle: "не дуйся, лапочка",
+  finalText: "Будь готова {date} в {time}, я встречу тебя ❤",
+  noTexts: ["Нет", "Точно?", "Подумай ещё", "Ну пожалуйста", "Не-а 🙂", "Кнопка сломалась", "Жми «Да»"]
+};
+/* =========================================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+let Y, M, D, dateLong;
+function applyDate(date, time){
+  CFG.date = date; CFG.time = time;
+  [Y, M, D] = date.split('-').map(Number);
+  dateLong = `${D} ${MONTHS[M-1]} ${Y}`;
+  $('calD').textContent = D; $('calM').textContent = MONTHS[M-1];
+}
+$('fDate').addEventListener('input', () => { if ($('fDate').value) applyDate($('fDate').value, CFG.time); });
+$('fTime').addEventListener('input', () => { if ($('fTime').value) CFG.time = $('fTime').value; });
+const STEPS = ['s0','s1','s2','s3','s4','s4b','s5'];
+
+function show(id){
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === id));
+  const p = STEPS.indexOf(id) / (STEPS.length - 1) * 100;
+  $('fill').style.width = p + '%'; $('bh').style.left = p + '%';
+}
+
+/* --- снег --- */
+const cv = $('snow'), cx = cv.getContext('2d');
+let flakes = [], W = 0, H = 0;
+function size(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
+size(); addEventListener('resize', size);
+for (let i = 0; i < 90; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .8, w: Math.random() * 6 });
+let burst = [];
+function frame(t){
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(255,255,255,.85)';
+  for (const f of flakes){
+    if (!reduce){ f.y += f.s / 900; if (f.y > 1.02){ f.y = -.02; f.x = Math.random(); } }
+    const x = (f.x + Math.sin(t / 1500 + f.w) * .006) * W;
+    cx.beginPath(); cx.arc(x, f.y * H, f.r * devicePixelRatio, 0, 7); cx.fill();
+  }
+  burst = burst.filter(b => b.life > 0);
+  for (const b of burst){
+    b.x += b.vx; b.y += b.vy; b.vy += .12 * devicePixelRatio; b.life--;
+    cx.save(); cx.translate(b.x, b.y); cx.scale(b.s, b.s); cx.fillStyle = b.c;
+    cx.beginPath(); cx.moveTo(0, 3); cx.bezierCurveTo(-6, -2, -3, -7, 0, -3.5); cx.bezierCurveTo(3, -7, 6, -2, 0, 3); cx.fill(); cx.restore();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function hearts(){
+  if (reduce) return;
+  const cols = ['#ffd27a', '#fff', '#ff8fab', '#ffc94d'];
+  for (let i = 0; i < 90; i++) burst.push({ x: W / 2, y: H * .45, vx: (Math.random() - .5) * 16 * devicePixelRatio,
+    vy: (-Math.random() * 12 - 4) * devicePixelRatio, s: (1.6 + Math.random() * 2.2) * devicePixelRatio, life: 120, c: cols[i % 4] });
+}
+
+/* --- 0. пин --- */
+$('pinQ').textContent = CFG.pinQuestion; $('pinHint').textContent = CFG.pinHint;
+const LEN = CFG.pinCodes[0].length; let code = '', wrong = 0;
+$('dots').innerHTML = '<span></span>'.repeat(LEN);
+$('keys').innerHTML = ['1','2','3','4','5','6','7','8','9','0','⌫'].map(k => `<button data-k="${k}" aria-label="${k === '⌫' ? 'Стереть' : k}">${k}</button>`).join('');
+function drawPin(){ [...$('dots').children].forEach((s, i) => s.textContent = code[i] || ''); }
+function press(k){
+  if (k === '⌫'){ code = code.slice(0, -1); drawPin(); return; }
+  if (code.length >= LEN) return;
+  code += k; drawPin();
+  if (code.length === LEN) setTimeout(check, 250);
+}
+function check(){
+  if (code === CFG.adminCode){ code = ''; drawPin(); openAdmin(); return; }
+  if (CFG.pinCodes.includes(code)){ show('s1'); save({ step: 'pin' }); return; }
+  wrong++; const b = $('pinBox'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+  code = ''; drawPin();
+  if (wrong >= 2) $('pinHint').textContent = 'Подсказка: первое января или ночь с 31-го';
+}
+$('keys').addEventListener('click', e => { const k = e.target.closest('button'); if (k) press(k.dataset.k); });
+addEventListener('keydown', e => { if ($('s0').classList.contains('on')){ if (/^\d$/.test(e.key)) press(e.key); if (e.key === 'Backspace') press('⌫'); } });
+
+/* --- 1. вопрос с убегающей «Нет» --- */
+$('q1').textContent = CFG.question;
+let tries = 0; const no = $('no'), yes = $('yes');
+function dodge(e){
+  if (e) e.preventDefault();
+  tries++;
+  no.textContent = CFG.noTexts[Math.min(tries, CFG.noTexts.length - 1)];
+  yes.style.fontSize = Math.min(16 + tries * 3, 34) + 'px';
+  yes.style.padding = `0 ${26 + tries * 5}px`;
+  yes.style.minHeight = Math.min(48 + tries * 6, 90) + 'px';
+  const r = no.getBoundingClientRect(); no.classList.add('fly');
+  no.style.left = 12 + Math.random() * (innerWidth - r.width - 24) + 'px';
+  no.style.top = 70 + Math.random() * (innerHeight - r.height - 90) + 'px';
+  if (tries >= 3) $('q1sub').textContent = '«Нет» не принимается 🙃';
+}
+no.addEventListener('mouseenter', dodge);
+no.addEventListener('pointerdown', dodge);
+no.addEventListener('click', dodge);
+yes.addEventListener('click', () => { no.classList.remove('fly'); no.removeAttribute('style'); show('s2'); save({ step: 'yes', said: 'да', noTries: tries }); });
+
+/* --- 2 → 3 --- */
+$('q2sub').textContent = CFG.sureSub;
+$('yes2').addEventListener('click', () => show('s3'));
+(() => { const t = new Date(); $('fDate').min = t.getFullYear() + '-' + String(t.getMonth()+1).padStart(2,'0') + '-' + String(t.getDate()).padStart(2,'0'); })();
+$('fDate').value = CFG.date; $('fTime').value = CFG.time;
+applyDate(CFG.date, CFG.time);
+$('next3').addEventListener('click', () => { if (!$('fDate').value || !$('fTime').value){ $('fDate').focus(); return; } applyDate($('fDate').value, $('fTime').value); save({ step: 'date' }); show('s4'); });
+
+/* --- 4. выбор занятия --- */
+$('opts').innerHTML = CFG.activities.map((a, i) =>
+  `<button class="opt" data-i="${i}"><svg><use href="#${a.id}"/></svg><span></span></button>`).join('');
+[...$('opts').children].forEach((b, i) => b.querySelector('span').textContent = CFG.activities[i].name);
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  [...$('opts').children].forEach(o => o.classList.toggle('sel', o === b));
+  const a = CFG.activities[+b.dataset.i];
+  save({ step: 'date', activity: a.name, activityId: a.id, film: '', cinema: '' });
+  if (a.id === 'i-pop'){ renderFilms(); setTimeout(() => show('s4b'), 350); return; }
+  finish(a, '');
+});
+function finish(a, extra){
+  $('finIcon').innerHTML = `<use href="#${a.id}"/>`;
+  $('finT').textContent = CFG.finalTitle;
+  $('finS').textContent = CFG.finalText.replace('{date}', 'к ' + dateLong).replace('{time}', CFG.time) + '\nИдём: ' + a.name + (extra ? '\n' + extra : '');
+  $('finS').style.whiteSpace = 'pre-line';
+  save({ step: 'done', activity: a.name, activityId: a.id, film: pick.film || '', cinema: pick.cinema || '' });
+  setTimeout(() => { show('s5'); hearts(); }, 450);
+}
+
+/* --- 4b. кино --- */
+const pick = { film: '', cinema: '' };
+const TOGETHER = 'Выберем вместе на месте';
+const iso = d => { const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(d || ''); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
+function parseFilm(line){
+  const parts = String(line).split(' — ').map(x => x.trim());
+  let from = '', to = '';
+  if (parts.length > 1 && /\d{2}\.\d{2}\.\d{4}/.test(parts[parts.length - 1])){
+    const d = parts.pop();
+    from = iso((/с\s*(\d{2}\.\d{2}\.\d{4})/.exec(d) || [])[1]);
+    to = iso((/по\s*(\d{2}\.\d{2}\.\d{4})/.exec(d) || [])[1]);
+  }
+  const g = parts.length > 1 ? parts.pop() : '';
+  return { t: parts.join(' — '), g, from, to };
+}
+function renderFilms(){
+  const F = $('films'), C = $('cins'); F.innerHTML = ''; C.innerHTML = '';
+  const day = CFG.date, later = CFG.knownUntil && day > CFG.knownUntil;
+  const list = CFG.films.map(parseFilm).filter(f => f.t && (!f.from || f.from <= day) && (!f.to || f.to >= day));
+  const shown = [...list.map(f => ({ t: f.t, g: later ? 'ожидается' : f.g })), { t: TOGETHER, g: '🎟' }];
+  if (pick.film && !shown.some(f => f.t === pick.film)) pick.film = '';
+  for (const f of shown){
+    const t = f.t, g = f.g;
+    const b = document.createElement('button'); b.className = 'film' + (pick.film === t ? ' sel' : '');
+    const n = document.createElement('span'); n.textContent = t; b.appendChild(n);
+    if (g){ const sm = document.createElement('small'); sm.textContent = g; b.appendChild(sm); }
+    b.onclick = () => { pick.film = t; renderFilms(); save({ film: t }); };
+    F.appendChild(b);
+  }
+  for (const c of CFG.cinemas){
+    const b = document.createElement('button'); b.className = 'chip' + (pick.cinema === c ? ' sel' : ''); b.textContent = c;
+    b.onclick = () => { pick.cinema = c; renderFilms(); save({ cinema: c }); };
+    C.appendChild(b);
+  }
+  const nice = `${D} ${MONTHS[M-1]}`;
+  $('seance').textContent = `Ты выбрала ${CFG.time} — возьмём ближайший сеанс к этому времени 🎬`;
+  $('filmNote').textContent = later
+    ? (list.length ? `Афиша на ${nice} ещё не вышла — вот что примерно будет идти` : `Афиша на ${nice} ещё не вышла. Выберем фильм вместе, когда появится расписание`)
+    : (list.length ? `Что идёт в кинотеатрах Бишкека ${nice}` : `На ${nice} фильмов в списке нет — выберем вместе`);
+}
+renderFilms();
+$('filmGo').onclick = () => {
+  if (!pick.film){ $('filmNote').textContent = 'Выбери фильм 🙂'; return; }
+  const a = CFG.activities.find(x => x.id === 'i-pop');
+  finish(a, (pick.film === TOGETHER ? 'Фильм выберем вместе' : 'Фильм: ' + pick.film + ', сеанс около ' + CFG.time) + (pick.cinema ? '\nКинотеатр: ' + pick.cinema : ''));
+};
+
+/* --- заново --- */
+$('again').addEventListener('click', () => {
+  tries = 0; wrong = 0; code = ''; drawPin();
+  no.textContent = CFG.noTexts[0]; yes.removeAttribute('style'); $('q1sub').innerHTML = '&nbsp;';
+  $('pinHint').textContent = CFG.pinHint;
+  [...$('opts').children].forEach(o => o.classList.remove('sel'));
+  pick.film = ''; pick.cinema = ''; renderFilms();
+  show('s0');
+});
+show('s0');
+
+/* ===== база Firebase: ответы + настройки ===== */
+/* ВСТАВЬ СЮДА данные своего проекта Firebase (Настройки проекта → Ваши приложения → Конфигурация) */
+const FIREBASE_CONFIG = {
+  apiKey: "ВСТАВЬ",
+  authDomain: "ВСТАВЬ",
+  projectId: "ВСТАВЬ",
+  appId: "ВСТАВЬ"
+};
+const ADMIN_EMAIL = "ТВОЯ_ПОЧТА@gmail.com";   // только с этой почты открываются ответы в админке
+
+let db = null, auth = null, rec = {}, chain = Promise.resolve(), unsub = null;
+const STEP_TXT = { pin: 'Ввела код', yes: 'Сказала «да»', date: 'Выбрала дату', done: 'Выбрала занятие' };
+const ORDER = ['pin','yes','date','done'];
+function myKey(){
+  let k = null; try { k = localStorage.getItem('dateKey'); } catch(e){}
+  if (!k){ k = 'g-' + Math.random().toString(36).slice(2, 10); try { localStorage.setItem('dateKey', k); } catch(e){} }
+  return k;
+}
+function save(patch){
+  if (!db) return;
+  Object.assign(rec, patch, { at: Date.now(), date: CFG.date, time: CFG.time });
+  const data = { ...rec };
+  chain = chain.then(() => db.doc('answers/' + myKey()).set(data)).catch(() => {});
+}
+function fmt(t){ const d = new Date(t); return d.toLocaleString('ru-RU', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' }); }
+const isAdmin = u => !!u && String(u.email).toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+function openAdmin(){
+  $('adm').classList.add('on');
+  if (!db){ $('aWrap').style.display = 'block'; $('aList').innerHTML = '<p class="note">База не подключена — вставь данные Firebase в код.</p>'; return; }
+  if (!isAdmin(auth.currentUser)) showLogin();
+}
+function showLogin(msg){
+  $('aWrap').style.display = 'none'; $('aLoginBox').style.display = 'block';
+  $('aLoginMsg').textContent = msg || '';
+}
+$('admX').onclick = () => $('adm').classList.remove('on');
+$('adm').onclick = e => { if (e.target.id === 'adm') $('adm').classList.remove('on'); };
+
+function startAdmin(){
+  $('aLoginBox').style.display = 'none'; $('aWrap').style.display = 'block';
+  if (unsub) return;
+  const timer = setTimeout(() => { if ($('aList').textContent.includes('Загружаю')) $('aList').innerHTML = '<p class="note">Пока не получается загрузить ответы…</p>'; }, 10000);
+  unsub = db.collection('answers').orderBy('at', 'desc').onSnapshot(q => {
+    clearTimeout(timer);
+    const L = $('aList');
+    if (q.empty){ L.innerHTML = '<p class="note">Пока ответов нет. Как только она пройдёт сайт, всё появится здесь.</p>'; return; }
+    L.innerHTML = '';
+    for (const d of q.docs){
+      const v = d.data(), el = document.createElement('div'); el.className = 'ans';
+      el.innerHTML = '<div class="who"><b></b><button class="del">удалить</button></div><div class="tags"></div><div class="info"></div>';
+      el.querySelector('b').textContent = d.id === myKey() ? 'С этого устройства (тест)' : 'Она';
+      const tags = el.querySelector('.tags');
+      for (const st of ORDER){
+        const reached = ORDER.indexOf(v.step) >= ORDER.indexOf(st);
+        const t = document.createElement('span'); t.className = 'tag' + (reached ? ' ok' : ''); t.textContent = STEP_TXT[st]; tags.appendChild(t);
+      }
+      const sum = document.createElement('div'); sum.className = 'sum';
+      const act = CFG.activities.find(x => x.id === v.activityId || x.name === v.activity);
+      sum.innerHTML = '<svg viewBox="0 0 64 64"></svg><div><div class="big"></div><div class="det"></div></div>';
+      if (act) sum.querySelector('svg').innerHTML = '<use href="#' + act.id + '"/>'; else sum.querySelector('svg').style.display = 'none';
+      const isFilm = act && act.id === 'i-pop';
+      sum.querySelector('.big').textContent = v.activity
+        ? (isFilm ? 'Кино' + (v.film ? ': ' + v.film : ' — фильм ещё не выбрала') : v.activity)
+        : 'Занятие ещё не выбрала';
+      const det = [];
+      if (isFilm && v.cinema) det.push('Кинотеатр: ' + v.cinema);
+      if (v.date && ORDER.indexOf(v.step) >= 2) det.push('Когда: ' + (([y,m,dd]) => dd + '.' + m + '.' + y)(String(v.date).split('-')) + ' в ' + v.time);
+      if (v.step !== 'done' && v.activity) det.push('⏳ ещё не нажала «Готово»');
+      sum.querySelector('.det').textContent = det.join(' · ');
+      el.insertBefore(sum, el.querySelector('.info'));
+      const lines = [];
+      if (typeof v.noTries === 'number') lines.push('Пыталась нажать «Нет»: ' + v.noTries + ' раз');
+      if (v.at) lines.push('Последнее действие: ' + fmt(v.at));
+      const info = el.querySelector('.info'); info.style.marginTop = '6px';
+      for (const l of lines){ const p = document.createElement('div'); p.textContent = l; info.appendChild(p); }
+      el.querySelector('.del').onclick = () => db.doc('answers/' + d.id).delete().catch(() => {});
+      L.appendChild(el);
+    }
+  }, () => { clearTimeout(timer); $('aList').innerHTML = '<p class="note">Нет доступа к ответам — проверь почту в ADMIN_EMAIL и правила базы.</p>'; });
+}
+
+(() => {
+  if (!window.firebase || FIREBASE_CONFIG.apiKey === 'ВСТАВЬ') return;
+  try { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); auth = firebase.auth(); } catch(e){ db = null; return; }
+  $('aFilms').value = CFG.films.join('\n'); $('aCins').value = CFG.cinemas.join('\n'); $('aKnown').value = CFG.knownUntil;
+  db.doc('settings/cinema').onSnapshot(sn => {
+    const d = sn.exists ? sn.data() : null;
+    if (d && Array.isArray(d.films) && d.films.length){ CFG.films = d.films.map(String).slice(0, 40); }
+    if (d && Array.isArray(d.cinemas) && d.cinemas.length){ CFG.cinemas = d.cinemas.map(String).slice(0, 20); }
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d.knownUntil || '')) CFG.knownUntil = d.knownUntil;
+    if (d){ renderFilms(); $('aFilms').value = CFG.films.join('\n'); $('aCins').value = CFG.cinemas.join('\n'); $('aKnown').value = CFG.knownUntil; }
+  }, () => {});
+  $('aSave').onclick = async () => {
+    const films = $('aFilms').value.split('\n').map(x => x.trim()).filter(Boolean);
+    const cinemas = $('aCins').value.split('\n').map(x => x.trim()).filter(Boolean);
+    if (!films.length){ $('aMsg').textContent = 'Добавь хотя бы один фильм'; return; }
+    $('aMsg').textContent = 'Сохраняю…';
+    try { await db.doc('settings/cinema').set({ films, cinemas, knownUntil: $('aKnown').value || '' }); $('aMsg').textContent = 'Сохранено — она увидит новый список'; }
+    catch(e){ $('aMsg').textContent = 'Не получилось сохранить — войди со своей почты'; }
+  };
+  $('aLogin').onclick = async () => {
+    $('aLoginMsg').textContent = 'Открываю вход…';
+    try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+    catch(e){ $('aLoginMsg').textContent = 'Вход не получился, попробуй ещё раз'; }
+  };
+  $('aOut').onclick = () => auth.signOut();
+  auth.onAuthStateChanged(u => {
+    if (isAdmin(u)) startAdmin();
+    else { if (unsub){ unsub(); unsub = null; } if (u) { showLogin('Эта почта не админ. Выйди и войди со своей.'); auth.signOut(); } else showLogin(); }
+  });
+})();
+}
+</script>
+</body>
+</html>
