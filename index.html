@@ -25,6 +25,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;background:rad
   border-radius:9px;background:rgba(0,0,0,.18);z-index:3}
 .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:linear-gradient(90deg,#f6c25b,#ffd98a);transition:width .6s ease}
 .bar svg{position:absolute;top:50%;width:30px;height:28px;transform:translate(-50%,-50%);left:0;transition:left .6s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+/* кнопка назад */
+.backBtn{position:fixed;top:max(40px,calc(env(safe-area-inset-top) + 34px));left:12px;z-index:8;display:none;align-items:center;gap:4px;min-height:40px;padding:0 16px;
+  border:0;border-radius:999px;background:rgba(255,248,239,.95);color:var(--ink);font:700 14px "Montserrat Alternates",sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(60,0,10,.25)}
+.backBtn.on{display:inline-flex}
+.backBtn:active{transform:scale(.95)}
+.backBtn:focus-visible{outline:3px solid var(--gold)}
+.step{padding-top:100px!important}
 /* сани */
 .sleigh{position:fixed;top:12vh;left:-160px;width:150px;z-index:2;pointer-events:none;animation:fly 16s linear infinite 2s}
 @keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(calc(50vw + 80px),-20px)}100%{transform:translate(calc(100vw + 320px),10px)}}
@@ -122,6 +129,7 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
 <body>
 <canvas id="snow"></canvas>
 
+<button class="backBtn" id="back" aria-label="Назад">← Назад</button>
 <div class="bar" aria-hidden="true"><i id="fill"></i>
   <svg id="bh" viewBox="0 0 100 90"><path d="M50 86C10 58 0 38 0 24 0 10 11 0 25 0c11 0 20 7 25 16C55 7 64 0 75 0c14 0 25 10 25 24 0 14-10 34-50 62z" fill="#ffc94d" stroke="#fff3c9" stroke-width="5"/></svg>
 </div>
@@ -374,7 +382,11 @@ $('fDate').addEventListener('input', () => { if ($('fDate').value) applyDate($('
 $('fTime').addEventListener('input', () => { if ($('fTime').value) CFG.time = $('fTime').value; });
 const STEPS = ['s0','s1','s2','s3','s4','s4b','s4c','s5'];
 
-function show(id){
+var hist = [], cur = 's0';
+function show(id, isBack){
+  if (!isBack && cur !== id) hist.push(cur);
+  cur = id;
+  $('back').classList.toggle('on', id !== 's0' && id !== 's1' && hist.length > 0);
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === id));
   const p = STEPS.indexOf(id) / (STEPS.length - 1) * 100;
   $('fill').style.width = p + '%'; $('bh').style.left = p + '%';
@@ -568,9 +580,10 @@ $('again').addEventListener('click', () => {
   $('pinHint').textContent = CFG.pinHint;
   [...$('opts').children].forEach(o => o.classList.remove('sel'));
   pick.film = ''; pick.cinema = ''; renderFilms();
-  show('s0');
+  show('s0'); hist = [];
 });
-show('s0');
+show('s0'); hist = [];
+$('back').onclick = () => { const prev = hist.pop(); if (prev) show(prev, true); };
 
 /* ===== база Firebase: ответы + настройки ===== */
 /* ВСТАВЬ СЮДА данные своего проекта Firebase (Настройки проекта → Ваши приложения → Конфигурация) */
