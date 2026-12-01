@@ -175,8 +175,21 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
   </defs>
 </svg>
 
+<!-- Имя -->
+<section class="step on" id="sN">
+  <div class="card">
+    <svg class="art" viewBox="0 0 100 90" style="width:90px" aria-hidden="true"><path d="M50 86C10 58 0 38 0 24 0 10 11 0 25 0c11 0 20 7 25 16C55 7 64 0 75 0c14 0 25 10 25 24 0 14-10 34-50 62z" fill="#e2264d"/></svg>
+    <h2>привет! как тебя зовут?</h2>
+    <p class="sub">Напиши имя и фамилию</p>
+    <div class="field"><label for="nmFirst">Имя</label><input id="nmFirst" maxlength="40" autocomplete="given-name"></div>
+    <div class="field"><label for="nmLast">Фамилия</label><input id="nmLast" maxlength="40" autocomplete="family-name"></div>
+    <p class="sub" id="nmErr" style="min-height:1.4em;margin:0 0 8px;color:#a8122a"></p>
+    <button class="btn red" id="nmGo">Дальше ❤</button>
+  </div>
+</section>
+
 <!-- 0. Пин-код -->
-<section class="step on" id="s0">
+<section class="step" id="s0">
   <div class="pin" id="pinBox">
     <h2 id="pinQ"></h2>
     <p class="sub" id="pinHint"></p>
@@ -380,13 +393,13 @@ function applyDate(date, time){
 }
 $('fDate').addEventListener('input', () => { if ($('fDate').value) applyDate($('fDate').value, CFG.time); });
 $('fTime').addEventListener('input', () => { if ($('fTime').value) CFG.time = $('fTime').value; });
-const STEPS = ['s0','s1','s2','s3','s4','s4b','s4c','s5'];
+const STEPS = ['sN','s0','s1','s2','s3','s4','s4b','s4c','s5'];
 
-var hist = [], cur = 's0';
+var hist = [], cur = 'sN';
 function show(id, isBack){
   if (!isBack && cur !== id) hist.push(cur);
   cur = id;
-  $('back').classList.toggle('on', id !== 's0' && id !== 's1' && hist.length > 0);
+  $('back').classList.toggle('on', id !== 'sN' && id !== 's0' && id !== 's1' && hist.length > 0);
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.id === id));
   const p = STEPS.indexOf(id) / (STEPS.length - 1) * 100;
   $('fill').style.width = p + '%'; $('bh').style.left = p + '%';
@@ -582,7 +595,19 @@ $('again').addEventListener('click', () => {
   pick.film = ''; pick.cinema = ''; renderFilms();
   show('s0'); hist = [];
 });
-show('s0'); hist = [];
+/* --- имя --- */
+try { $('nmFirst').value = localStorage.getItem('nmFirst') || ''; $('nmLast').value = localStorage.getItem('nmLast') || ''; } catch(e){}
+$('nmGo').onclick = () => {
+  const f = $('nmFirst').value.trim().slice(0, 40), l = $('nmLast').value.trim().slice(0, 40);
+  if (!f){ $('nmErr').textContent = 'Напиши хотя бы имя 🙂'; $('nmFirst').focus(); return; }
+  $('nmErr').textContent = '';
+  try { localStorage.setItem('nmFirst', f); localStorage.setItem('nmLast', l); } catch(e){}
+  $('q1').textContent = f + ', ' + CFG.question;
+  show('s0'); save({ name: f, surname: l });
+};
+['nmFirst','nmLast'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('nmGo').click(); }));
+$('nmFirst').addEventListener('input', () => { $('nmErr').textContent = ''; });
+show('sN'); hist = [];
 $('back').onclick = () => { const prev = hist.pop(); if (prev) show(prev, true); };
 
 /* ===== база Firebase: ответы + настройки ===== */
@@ -636,7 +661,8 @@ function startAdmin(){
     for (const d of q.docs){
       const v = d.data(), el = document.createElement('div'); el.className = 'ans';
       el.innerHTML = '<div class="who"><b></b><button class="del">удалить</button></div><div class="tags"></div><div class="info"></div>';
-      el.querySelector('b').textContent = d.id === myKey() ? 'С этого устройства (тест)' : 'Она';
+      const nm = [v.name, v.surname].filter(Boolean).map(String).join(' ');
+      el.querySelector('b').textContent = (nm || 'Она') + (d.id === myKey() ? ' (тест с этого устройства)' : '');
       const tags = el.querySelector('.tags');
       for (const st of ORDER){
         const reached = ORDER.indexOf(v.step) >= ORDER.indexOf(st);
