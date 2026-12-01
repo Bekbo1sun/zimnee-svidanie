@@ -504,12 +504,12 @@ show('s0');
 /* ===== база Firebase: ответы + настройки ===== */
 /* ВСТАВЬ СЮДА данные своего проекта Firebase (Настройки проекта → Ваши приложения → Конфигурация) */
 const FIREBASE_CONFIG = {
-  apiKey: "ВСТАВЬ",
-  authDomain: "ВСТАВЬ",
-  projectId: "ВСТАВЬ",
-  appId: "ВСТАВЬ"
+  apiKey: "AIzaSyBWsbsKtuhtjLUlligYroKVxJnZMRw4pL4",
+  authDomain: "zimnee-svidanie.firebaseapp.com",
+  projectId: "zimnee-svidanie",
+  appId: "1:233539184872:web:89c89a9fc3295a6d3e015d"
 };
-const ADMIN_EMAIL = "ТВОЯ_ПОЧТА@gmail.com";   // только с этой почты открываются ответы в админке
+const ADMIN_EMAIL = "bekbolsunzarmamatov@gmail.com";   // только с этой почты открываются ответы в админке
 
 let db = null, auth = null, rec = {}, chain = Promise.resolve(), unsub = null;
 const STEP_TXT = { pin: 'Ввела код', yes: 'Сказала «да»', date: 'Выбрала дату', done: 'Выбрала занятие' };
