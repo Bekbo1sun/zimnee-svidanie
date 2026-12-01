@@ -180,9 +180,8 @@ h2{font-size:clamp(20px,5.4vw,24px);line-height:1.2;margin:14px 0 6px;text-wrap:
   <div class="card">
     <svg class="art" viewBox="0 0 100 90" style="width:90px" aria-hidden="true"><path d="M50 86C10 58 0 38 0 24 0 10 11 0 25 0c11 0 20 7 25 16C55 7 64 0 75 0c14 0 25 10 25 24 0 14-10 34-50 62z" fill="#e2264d"/></svg>
     <h2>привет! как тебя зовут?</h2>
-    <p class="sub">Напиши имя и фамилию</p>
+    <p class="sub">Напиши своё имя</p>
     <div class="field"><label for="nmFirst">Имя</label><input id="nmFirst" maxlength="40" autocomplete="given-name"></div>
-    <div class="field"><label for="nmLast">Фамилия</label><input id="nmLast" maxlength="40" autocomplete="family-name"></div>
     <p class="sub" id="nmErr" style="min-height:1.4em;margin:0 0 8px;color:#a8122a"></p>
     <button class="btn red" id="nmGo">Дальше ❤</button>
   </div>
@@ -596,16 +595,14 @@ $('again').addEventListener('click', () => {
   show('s0'); hist = [];
 });
 /* --- имя --- */
-try { $('nmFirst').value = localStorage.getItem('nmFirst') || ''; $('nmLast').value = localStorage.getItem('nmLast') || ''; } catch(e){}
 $('nmGo').onclick = () => {
-  const f = $('nmFirst').value.trim().slice(0, 40), l = $('nmLast').value.trim().slice(0, 40);
-  if (!f){ $('nmErr').textContent = 'Напиши хотя бы имя 🙂'; $('nmFirst').focus(); return; }
+  const f = $('nmFirst').value.trim().slice(0, 40);
+  if (!f){ $('nmErr').textContent = 'Напиши своё имя 🙂'; $('nmFirst').focus(); return; }
   $('nmErr').textContent = '';
-  try { localStorage.setItem('nmFirst', f); localStorage.setItem('nmLast', l); } catch(e){}
   $('q1').textContent = f + ', ' + CFG.question;
-  show('s0'); save({ name: f, surname: l });
+  show('s0'); save({ name: f });
 };
-['nmFirst','nmLast'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('nmGo').click(); }));
+$('nmFirst').addEventListener('keydown', e => { if (e.key === 'Enter') $('nmGo').click(); });
 $('nmFirst').addEventListener('input', () => { $('nmErr').textContent = ''; });
 show('sN'); hist = [];
 $('back').onclick = () => { const prev = hist.pop(); if (prev) show(prev, true); };
